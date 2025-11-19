@@ -1,0 +1,36 @@
+{
+  "dependencies": {
+    "co-body": "^6.0.0",
+    "crypto": "^1.0.1",
+    "fast-xml-parser": "3.18.0",
+    "fs": "^0.0.1-security",
+    "google-auth-library": "^7.10.0",
+    "he": "^1.2.0",
+    "https": "^1.0.0",
+    "iso-lang-codes": "2.0.0",
+    "node-fetch": "^2.6.1",
+    "pem": "1.14.4",
+    "pfx-to-pem": "1.0.2",
+    "ramda": "^0.25.0",
+    "short-uuid": "4.1.0"
+  },
+  "devDependencies": {
+    "@types/co-body": "^0.0.3",
+    "@types/jest": "^24.0.18",
+    "@types/node": "^20.0.0",
+    "@types/ramda": "types/npm-ramda#dist",
+    "@vtex/api": "^7.0.0",
+    "@vtex/test-tools": "^1.0.0",
+    "@vtex/tsconfig": "^0.6.0",
+    "typescript": "5.5.3"
+  },
+  "scripts": {
+    "lint": "tsc --noEmit --pretty"
+  },
+  "resolutions": {
+    "graphql-upload": "11.0.0",
+    "graphql": "14.6.0",
+    "@types/express-serve-static-core": "4.17.18"
+  },
+  "version": "0.2.0"
+}

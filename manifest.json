@@ -1,0 +1,183 @@
+{
+  "vendor": "replyqa1",
+  "name": "back-in-stock-dual-mode",
+  "version": "2.1.0-beta.0",
+  "title": "Back in stock dual-mode",
+  "description": "App triggering emails by Vtex or SalesForce when products are back in stock",
+  "mustUpdateAt": "2018-01-04",
+  "categories": [],
+  "dependencies": {},
+  "builders": {
+    "node": "7.x",
+    "docs": "0.x"
+  },
+  "scripts": {
+    "postreleasy": "vtex publish --verbose --yes"
+  },
+  "credentialType": "absolute",
+  "policies": [
+    {
+      "name": "colossus-fire-event"
+    },
+    {
+      "name": "colossus-write-logs"
+    },
+    {
+      "name": "outbound-access",
+      "attrs": {
+        "host": "portal.vtexcommercestable.com.br",
+        "path": "*"
+      }
+    },
+    {
+      "name": "ADMIN_DS"
+    },
+    {
+      "name": "outbound-access",
+      "attrs": {
+        "host": "api.vtex.com",
+        "path": "/dataentities/*"
+      }
+    }
+  ],
+  "settingsSchema": {
+    "title": "Back in stock email trigger",
+    "type": "object",
+    "properties": {
+      "categoryName": {
+        "title": "Nome della categoria da ricercare",
+        "type": "string"
+      },
+      "sessionCookie": {
+        "title": "Vtex - Session cookie",
+        "type": "string",
+        "default": "vtex_session"
+      },
+      "allowedCredentials": {
+        "title": "Vtex - Allowed credentials",
+        "type": "string"
+      },
+      "isEnabled_SFMC": {
+        "title": "Enable SalesForce event",
+        "type": "boolean",
+        "default": false
+      },
+      "mdEntity": {
+        "title": "Vtex - MD entity",
+        "type": "string",
+        "default": "AS"
+      },
+      "maxDays": {
+        "title": "Vtex - Registration validity (days)",
+        "type": "number",
+        "default": 30
+      },
+      "crmEvent": {
+        "title": "Vtex - CRM app - Event name",
+        "type": "string",
+        "default": "crm-newsletter-subscription"
+      },
+      "isCCProject": {
+        "title": "Vtex - CC project",
+        "type": "boolean"
+      },
+      "hasClusterInfo": {
+        "title": "Vtex - Cluster info",
+        "type": "boolean"
+      },
+      "searchField": {
+        "title": "MD searchField",
+        "type": "string",
+        "enum": [
+          "skuRefId",
+          "skuId"
+        ],
+        "default": "skuRefId"
+      },
+      "o2pInfo": {
+        "title": "Vtex - O2P Info",
+        "type": "object",
+        "properties": {
+          "hostname": {
+            "title": "Hostname",
+            "type": "string"
+          },
+          "clusterLabel": {
+            "title": "Cluster label",
+            "type": "string",
+            "default": "WH"
+          }
+        }
+      },
+      "eppInfo": {
+        "title": "Vtex - EPP Info",
+        "type": "object",
+        "properties": {
+          "hostname": {
+            "title": "Hostname",
+            "type": "string"
+          },
+          "tradePolicyId": {
+            "title": "Trade policy id",
+            "type": "string",
+            "default": "1"
+          },
+          "clusterLabel": {
+            "title": "Cluster label",
+            "type": "string",
+            "default": "EPP"
+          }
+        }
+      },
+      "ffInfo": {
+        "title": "Vtex - FF Info",
+        "type": "object",
+        "properties": {
+          "hostname": {
+            "title": "Hostname",
+            "type": "string"
+          },
+          "tradePolicyId": {
+            "title": "Trade policy id",
+            "type": "string",
+            "default": "2"
+          },
+          "clusterLabel": {
+            "title": "Cluster label",
+            "type": "string",
+            "default": "FF"
+          }
+        }
+      },
+      "vipInfo": {
+        "title": "Vtex - VIP Info",
+        "type": "object",
+        "properties": {
+          "hostname": {
+            "title": "Hostname",
+            "type": "string"
+          },
+          "tradePolicyId": {
+            "title": "Trade policy id",
+            "type": "string",
+            "default": "3"
+          },
+          "clusterLabel": {
+            "title": "Cluster label",
+            "type": "string",
+            "default": "VIP"
+          }
+        }
+      }
+    }
+  },
+  "billingOptions": {
+    "termsURL": "https://compliance.vtex.com/gdpr/policies/vtex-privacy-policy",
+    "support": {
+      "url": "https://support.vtex.com/hc/requests"
+    },
+    "free": true
+  },
+  "settingsUiSchema": {},
+  "$schema": "https://raw.githubusercontent.com/vtex/node-vtex-api/master/gen/manifest.schema"
+}

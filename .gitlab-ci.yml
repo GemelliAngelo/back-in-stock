@@ -1,0 +1,3 @@
+include:
+  - project: 'whr-devops/ci-cd/ci-cd-pipeline'
+    file: '/ci-cd-config.yml'
