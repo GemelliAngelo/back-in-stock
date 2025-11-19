@@ -44,8 +44,12 @@
     "title": "Back in stock email trigger",
     "type": "object",
     "properties": {
+      "referenceId": {
+        "title": "Reference id",
+        "type": "string"
+      },
       "categoryName": {
-        "title": "Nome della categoria da ricercare",
+        "title": "Category name",
         "type": "string"
       },
       "sessionCookie": {

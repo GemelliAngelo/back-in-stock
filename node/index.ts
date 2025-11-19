@@ -1,4 +1,3 @@
-
 import {
   ClientsConfig,
   LRUCache,
@@ -6,25 +5,30 @@ import {
   ServiceContext,
   RecorderState,
   method,
-} from '@vtex/api';
+} from "@vtex/api";
 
-import { Clients } from './clients';
-import { backInStock } from './middlewares/backInStock';
-import { checkVtexCredentials } from './middlewares/checkCredentials';
-import { deleteSubscription } from './middlewares/deleteExpiredSubscription';
-import { getAppSettings } from './middlewares/getAppSettings';
-import { saveBISForm } from './resolvers/saveBISForm';
-import { AppSettings } from './typing/config';
-import { CustomLogger } from './utils/Logger';
-import { initLogger } from './middlewares/initLogger';
-import { productByCategory } from './middlewares/productByCategory';
+import { Clients } from "./clients";
+import { backInStock } from "./middlewares/backInStock";
+import { checkVtexCredentials } from "./middlewares/checkCredentials";
+import { deleteSubscription } from "./middlewares/deleteExpiredSubscription";
+import { getAppSettings } from "./middlewares/getAppSettings";
+import { saveBISForm } from "./resolvers/saveBISForm";
+import { AppSettings } from "./typing/config";
+import { CustomLogger } from "./utils/Logger";
+import { initLogger } from "./middlewares/initLogger";
+import { productByCategory } from "./middlewares/productByCategory";
+import productByReference from "./middlewares/productByReference";
 
 const TIMEOUT_MS = 20 * 1000;
 
 // Create a LRU memory cache for the Status client.
 // The @vtex/api HttpClient respects Cache-Control headers and uses the provided cache.
-const memoryCache = new LRUCache<string, any>({ max: 60000, maxSize: 60000, ttl: 1000 * 60 * 120 });
-metrics.trackCache('status', memoryCache);
+const memoryCache = new LRUCache<string, any>({
+  max: 60000,
+  maxSize: 60000,
+  ttl: 1000 * 60 * 120,
+});
+metrics.trackCache("status", memoryCache);
 
 // This is the configuration for clients available in `ctx.clients`.
 const clients: ClientsConfig<Clients> = {
@@ -35,7 +39,7 @@ const clients: ClientsConfig<Clients> = {
     default: {
       retries: 5,
       timeout: TIMEOUT_MS,
-      memoryCache
+      memoryCache,
     },
     // This key will be merged with the default options and add this cache to our Status client.
     status: {
@@ -45,12 +49,11 @@ const clients: ClientsConfig<Clients> = {
 };
 
 declare global {
-  type Context = ServiceContext<Clients, State>
+  type Context = ServiceContext<Clients, State>;
   interface State extends RecorderState {
-    logger:CustomLogger
-    appSettings?: AppSettings
+    logger: CustomLogger;
+    appSettings?: AppSettings;
   }
-
 }
 
 export default new Service({
@@ -58,17 +61,25 @@ export default new Service({
   graphql: {
     resolvers: {
       Mutation: {
-        saveBISForm: saveBISForm
-      }
-    }
+        saveBISForm: saveBISForm,
+      },
+    },
   },
   routes: {
     backInStock: method({
       POST: [initLogger, getAppSettings, checkVtexCredentials, backInStock],
-      DELETE: [initLogger, getAppSettings, checkVtexCredentials, deleteSubscription]
+      DELETE: [
+        initLogger,
+        getAppSettings,
+        checkVtexCredentials,
+        deleteSubscription,
+      ],
     }),
     productByCategory: method({
-      GET: [getAppSettings, productByCategory]
-    })
-  }
-})
+      GET: [getAppSettings, productByCategory],
+    }),
+    productByRef: method({
+      GET: [initLogger, getAppSettings, productByReference],
+    }),
+  },
+});
